@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterDom s.r.o. – Rekonstrukce bytů a domů</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #1a1a18;
+    --cream: #f5f0e8;
+    --gold: #b8974a;
+    --gold-light: #d4b470;
+    --mid: #3d3c38;
+    --text-muted: #7a7870;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(26,26,24,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,151,74,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--cream); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.9rem; font-weight: 400; letter-spacing: 0.05em;
+    opacity: 0.8; transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--dark) !important;
+    padding: 0.6rem 1.4rem; border-radius: 2px;
+    font-weight: 500 !important; opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, #2a2720 0%, #1a1a18 60%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 600px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase;
+    border: 1px solid rgba(184,151,74,0.4);
+    padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1; font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p {
+    font-size: 1.1rem; line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 2.5rem; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 1rem 2.2rem; border-radius: 2px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(245,240,232,0.3); color: var(--cream);
+    padding: 1rem 2.2rem; border-radius: 2px;
+    font-weight: 400; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(245,240,232,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.82rem; color: rgba(245,240,232,0.5);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: rgba(245,240,232,0.6);
+    line-height: 1.8; max-width: 520px;
+  }
+
+  /* SERVICES */
+  .services { background: #1e1e1c; }
+  .services-header { margin-bottom: 4rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: rgba(184,151,74,0.15);
+    border: 1px solid rgba(184,151,74,0.15);
+  }
+  .service-card {
+    background: #1e1e1c;
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: #222220; }
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1.5rem; display: block;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--cream);
+  }
+  .service-card p {
+    font-size: 0.9rem; line-height: 1.7;
+    color: rgba(245,240,232,0.55);
+  }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-left { }
+  .about-right { }
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .team-card {
+    background: rgba(184,151,74,0.06);
+    border: 1px solid rgba(184,151,74,0.15);
+    padding: 1.5rem; border-radius: 2px;
+  }
+  .team-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .team-role { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.03em; }
+
+  /* SWOT */
+  .swot { background: #1e1e1c; }
+  .swot-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(184,151,74,0.15);
+    border: 1px solid rgba(184,151,74,0.15);
+    margin-top: 3rem;
+  }
+  .swot-cell {
+    background: #1e1e1c; padding: 2rem 2.5rem;
+  }
+  .swot-cell h4 {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 1.2rem; padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(184,151,74,0.2);
+  }
+  .swot-cell.strengths h4 { color: #7ab87a; }
+  .swot-cell.weaknesses h4 { color: #d4896a; }
+  .swot-cell.opportunities h4 { color: var(--gold); }
+  .swot-cell.threats h4 { color: #9ab0cc; }
+  .swot-cell ul { list-style: none; }
+  .swot-cell ul li {
+    font-size: 0.88rem; color: rgba(245,240,232,0.65);
+    padding: 0.3rem 0; padding-left: 1rem; position: relative;
+  }
+  .swot-cell ul li::before {
+    content: '–'; position: absolute; left: 0;
+    color: rgba(184,151,74,0.4);
+  }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .contact-info { }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .contact-detail-icon {
+    font-size: 1.1rem; margin-top: 0.1rem; flex-shrink: 0;
+  }
+  .contact-detail-label {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.2rem;
+  }
+  .contact-detail-val {
+    font-size: 0.95rem; color: rgba(245,240,232,0.8);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(245,240,232,0.5);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,151,74,0.2);
+    border-radius: 2px; padding: 0.85rem 1rem;
+    color: var(--cream); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+    background: rgba(184,151,74,0.05);
+  }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 1rem 2rem; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: #111110;
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(184,151,74,0.1);
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 0.82rem; color: rgba(245,240,232,0.35);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.82rem; color: rgba(245,240,232,0.4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Inter<span>Dom</span></div>
+  <ul class="nav-links">
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#o-nas">O nás</a></li>
+    <li><a href="#swot">Analýza</a></li>
+    <li><a href="#kontakt" class="nav-cta">Poptávka</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="uvod">
+  <div class="hero-content">
+    <span class="hero-tag">Železný Brod &amp; okolí</span>
+    <h1>Rekonstrukce <em>na klíč</em> – od návrhu po úklid</h1>
+    <p>Jsme čtyři řemeslníci se zkušenostmi z oblasti stavebnictví. Zajistíme kompletní rekonstrukci vašeho bytu nebo domu – od prvního návrhu přes stavební povolení až po finální předání.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Nezávazná poptávka</a>
+      <a href="#sluzby" class="btn-outline">Naše služby</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Zkušení řemeslníci</span>
+      </div>
+      <div>
+        <span class="stat-num">2026</span>
+        <span class="stat-label">Rok založení</span>
+      </div>
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Na klíč</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="sluzby">
+  <div class="services-header">
+    <span class="section-tag">Co děláme</span>
+    <h2 class="section-title">Komplexní rekonstrukční<br>služby pod jednou střechou</h2>
+    <p class="section-sub">Nemusíte shánět desítky různých řemeslníků. Vše zajistíme za vás – od koordinace až po finální předání hotového díla.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🧱</span>
+      <h3>Zednické práce</h3>
+      <p>Bourání příček, vyzdívání, omítky, obklady, dlažby a veškeré zednické práce v bytě i rodinném domě.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>Instalatérské práce</h3>
+      <p>Rozvody vody, odpadů, topení. Kompletní rekonstrukce koupelny nebo kuchyně včetně nové instalace.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪵</span>
+      <h3>Truhlářské práce</h3>
+      <p>Výroba a montáž nábytku, dveří, zárubní, podlah a dalších dřevěných prvků na míru.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <h3>Malířské &amp; lakýrnické práce</h3>
+      <p>Výmalba interiérů, lakování povrchů, sádrování a finální úpravy stěn a stropů.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📐</span>
+      <h3>Design interiéru</h3>
+      <p>Návrh a vizualizace interiéru před zahájením prací – víte přesně, co dostanete.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📋</span>
+      <h3>Projekty &amp; povolení</h3>
+      <p>Postaráme se o projektovou dokumentaci i vyřízení stavebního povolení. Vy se nemusíte o nic starat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="o-nas">
+  <div class="about">
+    <div class="about-left">
+      <span class="section-tag">Kdo jsme</span>
+      <h2 class="section-title">Čtyři řemeslníci s jasnou vizí</h2>
+      <p class="section-sub" style="margin-bottom:1.5rem;">
+        Společnost InterDom s.r.o. vznikla v roce 2026 v Železném Brodě. Jsme čtyři společníci, každý s vlastní specializací, kteří se rozhodli nabídnout zákazníkům skutečně komplexní servis při rekonstrukcích.
+      </p>
+      <p class="section-sub">
+        Naší vizí je rekonstrukce „na klíč" – zákazník přijde s požadavkem a dostane hotové dílo. Žádné domlouvání desítek řemeslníků, žádné starosti s koordinací.
+      </p>
+      <div style="margin-top:2rem; padding:1.5rem; background:rgba(184,151,74,0.06); border-left:3px solid var(--gold);">
+        <p style="font-size:0.88rem; color:rgba(245,240,232,0.6); line-height:1.7;">
+          <strong style="color:var(--cream); display:block; margin-bottom:0.5rem;">Základní údaje</strong>
+          IČO: 82745019 &nbsp;|&nbsp; DIČ: CZ82745019<br>
+          Sídlo: Jirchářská, Železný Brod<br>
+          Datum vzniku: 25. 03. 2026
+        </p>
+      </div>
+    </div>
+    <div class="about-right">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:0.5rem;">Náš tým</h3>
+      <p style="font-size:0.88rem; color:rgba(245,240,232,0.5); margin-bottom:1.5rem;">Každý společník vlastní 25 % firmy a má svou konkrétní roli.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-name">Michal Holoubek</div>
+          <div class="team-role">Finanční manažer</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Max Vondál</div>
+          <div class="team-role">Obchodní ředitel</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Michal Pěnička</div>
+          <div class="team-role">Stavby vedoucí</div>
+        </div>
+        <div class="team-card">
+          <div class="team-name">Filip Martínek</div>
+          <div class="team-role">Vedoucí dílny</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWOT -->
+<section class="swot" id="swot">
+  <span class="section-tag">SWOT Analýza</span>
+  <h2 class="section-title">Silné stránky &amp; příležitosti</h2>
+  <div class="swot-grid">
+    <div class="swot-cell strengths">
+      <h4>💪 Silné stránky</h4>
+      <ul>
+        <li>Jednoduchost a komfort pro zákazníka</li>
+        <li>Výhodná lokace v regionu</li>
+        <li>Nízké provozní náklady</li>
+        <li>Rychlá reakční doba</li>
+        <li>Vysoká řemeslná odbornost</li>
+      </ul>
+    </div>
+    <div class="swot-cell weaknesses">
+      <h4>⚠️ Slabé stránky</h4>
+      <ul>
+        <li>Malý počet zaměstnanců</li>
+        <li>Závislost na dodavatelích</li>
+        <li>Riziko zpoždění zakázky</li>
+      </ul>
+    </div>
+    <div class="swot-cell opportunities">
+      <h4>🚀 Příležitosti</h4>
+      <ul>
+        <li>Rostoucí zájem o rekonstrukce</li>
+        <li>Spolupráce s dalšími firmami</li>
+        <li>Dostupnost a lokace v regionu</li>
+        <li>Rozšíření do větších měst</li>
+      </ul>
+    </div>
+    <div class="swot-cell threats">
+      <h4>🛡️ Hrozby</h4>
+      <ul>
+        <li>Silná konkurence v oboru</li>
+        <li>Rostoucí ceny pohonných hmot</li>
+        <li>Ekonomická rizika a inflace</li>
+        <li>Tlak na cenu ze strany zákazníků</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-tag">Kontakt</span>
+      <h2 class="section-title">Pošlete nám poptávku</h2>
+      <p class="section-sub" style="margin-bottom:2.5rem;">Ozveme se vám do 24 hodin s nabídkou a domluvíme bezplatnou prohlídku.</p>
+
+      <div class="contact-detail">
+        <span class="contact-detail-icon">📞</span>
+        <div>
+          <div class="contact-detail-label">Telefon</div>
+          <div class="contact-detail-val">+420 784 652 780</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">✉️</span>
+        <div>
+          <div class="contact-detail-label">E-mail</div>
+          <div class="contact-detail-val">InterDom@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">🌐</span>
+        <div>
+          <div class="contact-detail-label">Web</div>
+          <div class="contact-detail-val">www.interdom.cz</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">📍</span>
+        <div>
+          <div class="contact-detail-label">Sídlo</div>
+          <div class="contact-detail-val">Jirchářská, Železný Brod</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="jmeno">Jméno a příjmení</label>
+          <input type="text" id="jmeno" placeholder="Jan Novák">
+        </div>
+        <div class="form-group">
+          <label for="tel">Telefon</label>
+          <input type="tel" id="tel" placeholder="+420 ...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="vas@email.cz">
+      </div>
+      <div class="form-group">
+        <label for="sluzba">Typ rekonstrukce</label>
+        <select id="sluzba">
+          <option value="">Vyberte typ...</option>
+          <option>Kompletní rekonstrukce bytu</option>
+          <option>Rekonstrukce koupelny</option>
+          <option>Rekonstrukce kuchyně</option>
+          <option>Rekonstrukce rodinného domu</option>
+          <option>Dílčí práce (zednické, instalatérské...)</option>
+          <option>Jiné</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="zprava">Popis zakázky</label>
+        <textarea id="zprava" placeholder="Popište nám, co potřebujete zrekonstruovat – lokalita, velikost, rozsah prací..."></textarea>
+      </div>
+      <button class="form-submit" onclick="odeslat()">Odeslat poptávku →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">InterDom</div>
+  <div class="footer-links">
+    <a href="#sluzby">Služby</a>
+    <a href="#o-nas">O nás</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+  <div class="footer-copy">© 2026 InterDom s.r.o. | IČO: 82745019 | Železný Brod</div>
+</footer>
+
+<script>
+function odeslat() {
+  const j = document.getElementById('jmeno').value;
+  const t = document.getElementById('tel').value;
+  const e = document.getElementById('email').value;
+  const s = document.getElementById('sluzba').value;
+  const z = document.getElementById('zprava').value;
+  if (!j || !e) { alert('Prosím vyplňte alespoň jméno a e-mail.'); return; }
+  alert('Děkujeme za poptávku, ' + j + '! Ozveme se vám co nejdříve.');
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
